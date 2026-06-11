@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geetha's Start-Up</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+*{
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.bg-login-card{
+    background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+.hidden-view{
+    display:none !important;
+}
+</style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+<!-- LOGIN PAGE -->
+<div id="loginView"
+class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden bg-login-card min-h-[580px] flex items-center">
+
+<div class="w-full max-w-md mx-8">
+
+<div class="mb-8 text-white">
+<h1 class="text-2xl font-bold">GEETHA'S START-UP</h1>
+<p class="text-sm">DIGITAL</p>
+</div>
+
+<div class="bg-white p-8 rounded-2xl shadow-lg">
+
+<div class="text-center mb-6">
+<h2 class="text-2xl font-bold text-gray-800">Agent Login</h2>
+<p class="text-gray-500 text-sm">Please enter your details</p>
+</div>
+
+
+<form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+
+<div class="mb-4">
+<label class="block text-sm mb-1">Username or Email</label>
+<input id="usernameInput" type="text"
+class="w-full border rounded-lg p-3"
+placeholder="Enter your name or email" required>
+</div>
+
+<div class="mb-4">
+<label class="block text-sm mb-1">Password</label>
+<input id="passwordInput" type="password"
+class="w-full border rounded-lg p-3"
+placeholder="Enter password" required>
+</div>
+
+<p id="loginMessage" class="text-sm text-red-600 mt-2 hidden"></p>
+
+<div class="text-right mb-4">
+<a href="#" id="forgotBtn"
+class="text-blue-600 text-sm hover:underline">
+Forgot password?
+</a>
+</div>
+
+<button
+class="w-full bg-gray-800 text-white py-3 rounded-lg hover:bg-black">
+Sign In
+</button>
+
+</form>
+
+<div class="text-center mt-6">
+<p class="text-sm">
+Are you new? <a href="create.html" class="text-blue-600 font-semibold hover:underline">Create an Account</a>
+</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- signup moved to create.html -->
+
+<!-- FORGOT PASSWORD PAGE -->
+<div id="forgotView" class="hidden-view w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+
+    <div class="text-center">
+        <div class="mx-auto mb-4 w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5 9 6.343 9 8s1.343 3 3 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.343 17.657A8 8 0 1117.657 6.343 8 8 0 016.343 17.657z" />
+            </svg>
+        </div>
+
+        <h1 class="text-2xl font-semibold text-gray-900 mb-2">Forgot your password?</h1>
+        <p class="text-sm text-gray-500 mb-6">Enter your account email and we'll send instructions to reset your password.</p>
+    </div>
+
+    <form id="forgotForm" class="space-y-4" onsubmit="event.preventDefault(); handleForgotSubmit();">
+        <div>
+            <label for="forgotEmail" class="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+            <input id="forgotEmail" type="email" required aria-required="true" placeholder="you@example.com" class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+        </div>
+
+        <button id="resetSubmitBtn" type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700">Send OTP</button>
+    </form>
+
+    <p id="forgotMessage" class="text-sm text-center text-green-600 mt-4 hidden"></p>
+
+    <div class="text-center mt-6 text-sm text-gray-500">
+        <a href="#" id="backLoginLink" class="text-indigo-600 font-semibold hover:underline">Back to login</a>
+    </div>
+
+</div>
+
+<script>
+
+const loginView = document.getElementById("loginView");
+const forgotView = document.getElementById("forgotView");
+
+document.getElementById("forgotBtn").addEventListener("click",function(e){
+    e.preventDefault();
+    loginView.classList.add("hidden-view");
+    forgotView.classList.remove("hidden-view");
+});
+
+document.getElementById("backLoginLink").addEventListener("click",function(e){
+e.preventDefault();
+forgotView.classList.add("hidden-view");
+loginView.classList.remove("hidden-view");
+});
+
+function handleForgotSubmit(){
+    const emailEl = document.getElementById('forgotEmail');
+    const btn = document.getElementById('resetSubmitBtn');
+    const msg = document.getElementById('forgotMessage');
+
+    msg.classList.add('hidden');
+    emailEl.classList.remove('border-red-500');
+
+    if (!emailEl.checkValidity()) {
+        emailEl.focus();
+        emailEl.classList.add('border-red-500');
+        return;
+    }
+
+    const email = emailEl.value.trim();
+    const otp = Math.floor(100000 + Math.random() * 900000);
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    const subject = 'Your OTP for password reset';
+    const body = `Hello,%0D%0A%0D%0AHere is your 6-digit OTP:%0D%0A${otp}%0D%0A%0D%0AUse it to complete your password reset.%0D%0A%0D%0AIf you did not request this, please ignore this email.`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${body}`;
+
+    window.open(gmailUrl, '_blank');
+    localStorage.setItem('resetOtp', otp.toString());
+    localStorage.setItem('resetEmail', email);
+
+    setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = original;
+        msg.classList.remove('hidden');
+        msg.innerHTML = `A Gmail draft has been opened for <strong>${email}</strong> with your 6-digit OTP. If Gmail does not open, copy the OTP and send it manually.`;
+    }, 900);
+}
+
+function handleLogin(){
+    const userInput = document.getElementById('usernameInput').value.trim();
+    const pass = document.getElementById('passwordInput').value;
+    const msg = document.getElementById('loginMessage');
+    msg.classList.add('hidden');
+
+    const accStr = localStorage.getItem('account');
+    if(!accStr){
+        msg.classList.remove('hidden');
+        msg.textContent = 'No account found. Please create an account.';
+        return;
+    }
+    try{
+        const acc = JSON.parse(accStr);
+        if((userInput === acc.name || userInput === acc.email) && pass === acc.password){
+            localStorage.setItem('isLoggedIn','true');
+            window.location.href = 'success.html';
+            return;
+        }
+    }catch(e){
+        console.error(e);
+    }
+    msg.classList.remove('hidden');
+    msg.textContent = 'Invalid username/email or password.';
+}
+
+</script>
+
+</body>
+</html>
